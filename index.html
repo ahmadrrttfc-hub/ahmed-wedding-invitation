@@ -9,12 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0f2a24;
-    --bg-2:#163a32;
-    --gold:#d4af6a;
-    --gold-light:#f1dba6;
-    --cream:#fbf5e6;
-    --text:#f4ecd8;
+    --bg:#2b4257;
+    --bg-2:#3a566d;
+    --gold:#d9bf8c;
+    --gold-light:#efe0bf;
+    --cream:#f6f1e7;
+    --text:#eee8dc;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -230,6 +230,17 @@
     margin-top:6px;
   }
 
+  footer .credit{
+    margin-top:26px;
+    padding-top:16px;
+    border-top:1px solid rgba(217,191,140,.35);
+    font-family:'Cairo',sans-serif;
+    font-size:.95rem;
+    color:var(--cream);
+    opacity:.8;
+    letter-spacing:.5px;
+  }
+
   /* ---------- Animations ---------- */
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
@@ -301,7 +312,7 @@
       <div class="card">
         <div class="icon">📅</div>
         <h3>التاريخ</h3>
-        <p id="dateText">الجمعة 15 يناير 2027</p>
+        <p id="dateText">الخميس 31 ديسمبر 2026</p>
       </div>
       <div class="card">
         <div class="icon">🕗</div>
@@ -311,11 +322,11 @@
       <div class="card">
         <div class="icon">📍</div>
         <h3>المكان</h3>
-        <p id="placeText">قاعة الأفراح، الزقازيق</p>
+        <p id="placeText">القاعة الملكية</p>
       </div>
     </div>
     <br>
-    <a class="btn btn-gold" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Zagazig" target="_blank" rel="noopener">🗺️ افتح الموقع على الخريطة</a>
+    <a class="btn btn-gold" id="mapBtn" href="https://maps.app.goo.gl/KXdVcbiDuPowkCtz7" target="_blank" rel="noopener">🗺️ افتح الموقع على الخريطة</a>
     <a class="btn btn-outline" id="calBtn" href="#" target="_blank" rel="noopener">➕ أضف إلى التقويم</a>
   </div>
 </section>
@@ -347,6 +358,7 @@
 <footer>
   <div>بحضوركم تكتمل فرحتنا ✨</div>
   <div class="names">أحمد العالمي</div>
+  <div class="credit">من تصميم Tiger</div>
 </footer>
 
 <script>
@@ -355,13 +367,13 @@
      ========================================================== */
   const CONFIG = {
     // موعد الفرح (السنة-الشهر-اليوم T الساعة:الدقيقة) بتوقيت القاهرة
-    weddingDate: "2027-01-15T20:00:00+02:00",
-    dateText: "الجمعة 15 يناير 2027",
+    weddingDate: "2026-12-31T20:00:00+02:00",
+    dateText: "الخميس 31 ديسمبر 2026",
     timeText: "8:00 مساءً",
-    placeText: "قاعة الأفراح، الزقازيق",
-    mapLink: "https://www.google.com/maps/search/?api=1&query=Zagazig",
+    placeText: "القاعة الملكية",
+    mapLink: "https://maps.app.goo.gl/KXdVcbiDuPowkCtz7",
     // رقم واتساب لاستقبال التأكيدات (بصيغة دولية بدون + أو أصفار)
-    whatsappNumber: "201000000000",
+    whatsappNumber: "201011538188",
     eventTitle: "فرحة أحمد العالمي"
   };
 

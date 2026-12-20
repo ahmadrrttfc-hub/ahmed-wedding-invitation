@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة فرح أحمد العالمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f2a24;
+    --bg-2:#163a32;
+    --gold:#d4af6a;
+    --gold-light:#f1dba6;
+    --cream:#fbf5e6;
+    --text:#f4ecd8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    position:relative;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(212,175,106,.18), transparent 55%),
+      radial-gradient(circle at 50% 100%, rgba(212,175,106,.12), transparent 50%),
+      linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+  }
+  .frame{
+    position:absolute;inset:18px;
+    border:1.5px solid var(--gold);
+    border-radius:18px;
+    pointer-events:none;
+  }
+  .frame::before{
+    content:"";position:absolute;inset:7px;
+    border:1px solid rgba(212,175,106,.45);
+    border-radius:13px;
+  }
+  .bismillah{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.3rem,4vw,1.9rem);
+    color:var(--gold-light);
+    margin-bottom:18px;
+    animation:fade 1.4s ease both;
+  }
+  .ornament{
+    color:var(--gold);
+    font-size:1.8rem;
+    letter-spacing:10px;
+    margin:6px 0 14px;
+    animation:fade 1.6s ease both;
+  }
+  .small-title{
+    font-size:1.05rem;
+    color:var(--gold-light);
+    letter-spacing:1px;
+    animation:fade 1.8s ease both;
+  }
+  h1{
+    font-family:'Reem Kufi',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.6rem,10vw,5.2rem);
+    line-height:1.3;
+    margin:10px 0 6px;
+    background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:rise 1.4s ease both;
+  }
+  .subtitle{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.15rem,3.5vw,1.6rem);
+    color:var(--cream);
+    max-width:560px;
+    margin:12px auto 0;
+    animation:fade 2s ease both;
+  }
+  .scroll-hint{
+    position:absolute;bottom:38px;
+    color:var(--gold);
+    font-size:.9rem;
+    animation:bounce 2s infinite;
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:70px 20px;text-align:center}
+  .container{max-width:760px;margin:0 auto}
+  h2{
+    font-family:'Reem Kufi',sans-serif;
+    font-size:clamp(1.7rem,5vw,2.3rem);
+    color:var(--gold);
+    margin-bottom:28px;
+    position:relative;
+    display:inline-block;
+  }
+  h2::after{
+    content:"";display:block;height:2px;width:60%;
+    margin:8px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .invite-text{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.2rem,3.6vw,1.6rem);
+    color:var(--cream);
+  }
+
+  /* ---------- Countdown ---------- */
+  .countdown-section{background:var(--bg-2)}
+  .countdown{
+    display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+    direction:rtl;
+  }
+  .time-box{
+    min-width:78px;
+    padding:16px 10px;
+    border:1px solid var(--gold);
+    border-radius:14px;
+    background:rgba(212,175,106,.07);
+  }
+  .time-box .num{
+    font-family:'Reem Kufi',sans-serif;
+    font-size:2.1rem;
+    color:var(--gold-light);
+    display:block;
+    line-height:1.2;
+  }
+  .time-box .label{font-size:.85rem;color:var(--cream)}
+  .finished{font-size:1.5rem;color:var(--gold-light);font-family:'Amiri',serif}
+
+  /* ---------- Details cards ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:18px;
+    margin-top:10px;
+  }
+  .card{
+    padding:26px 18px;
+    border:1px solid rgba(212,175,106,.55);
+    border-radius:16px;
+    background:rgba(255,255,255,.03);
+    transition:transform .3s, background .3s;
+  }
+  .card:hover{transform:translateY(-6px);background:rgba(212,175,106,.08)}
+  .card .icon{font-size:2rem;margin-bottom:6px}
+  .card h3{
+    font-family:'Reem Kufi',sans-serif;
+    color:var(--gold);
+    font-size:1.2rem;
+    margin-bottom:4px;
+  }
+  .card p{color:var(--cream);font-size:1.05rem}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-block;
+    margin:8px;
+    padding:13px 30px;
+    border-radius:50px;
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .btn:hover{transform:translateY(-3px)}
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    color:#2a1f08;
+    box-shadow:0 6px 20px rgba(212,175,106,.3);
+  }
+  .btn-outline{
+    background:transparent;
+    color:var(--gold-light);
+    border:1.5px solid var(--gold);
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp-section{background:var(--bg-2)}
+  .rsvp-form{
+    max-width:420px;margin:0 auto;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .rsvp-form input,.rsvp-form select{
+    width:100%;
+    padding:13px 16px;
+    border-radius:12px;
+    border:1px solid var(--gold);
+    background:rgba(255,255,255,.06);
+    color:var(--cream);
+    font-family:'Cairo',sans-serif;
+    font-size:1rem;
+    text-align:right;
+  }
+  .rsvp-form select option{color:#222}
+  .rsvp-form input::placeholder{color:rgba(244,236,216,.55)}
+  .rsvp-form input:focus,.rsvp-form select:focus{outline:2px solid var(--gold-light)}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:44px 20px 60px;
+    text-align:center;
+    font-family:'Amiri',serif;
+    font-size:1.3rem;
+    color:var(--gold-light);
+  }
+  footer .names{
+    font-family:'Reem Kufi',sans-serif;
+    font-size:1.6rem;
+    color:var(--gold);
+    margin-top:6px;
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  .reveal{opacity:0;transform:translateY(30px);transition:all .9s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* hearts floating */
+  .heart{
+    position:fixed;bottom:-30px;
+    color:var(--gold);
+    opacity:.5;
+    pointer-events:none;
+    animation:float linear forwards;
+    z-index:5;
+  }
+  @keyframes float{
+    to{transform:translateY(-110vh) rotate(25deg);opacity:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== الغلاف ===== -->
+<header class="hero">
+  <div class="frame"></div>
+  <div class="bismillah">بسم الله الرحمن الرحيم</div>
+  <div class="ornament">✦ ❖ ✦</div>
+  <div class="small-title">يتشرف أهل العريس بدعوتكم لحضور</div>
+  <h1>فرحة<br>أحمد العالمي</h1>
+  <p class="subtitle">ويسعدنا أن نشارككم أجمل أيام العمر،<br>فتفضلوا بالحضور لمشاركتنا فرحتنا</p>
+  <div class="scroll-hint">↓ اسحب للأسفل ↓</div>
+</header>
+
+<!-- ===== نص الدعوة ===== -->
+<section>
+  <div class="container reveal">
+    <h2>دعوة كريمة</h2>
+    <p class="invite-text">
+      «وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»
+    </p>
+    <br>
+    <p class="invite-text">
+      بكل الحب والسرور نتشرف بدعوتكم لحضور حفل زفاف<br>
+      <strong style="color:var(--gold-light)">أحمد العالمي</strong><br>
+      وذلك لمشاركتنا فرحتنا والدعاء لنا بالتوفيق والسعادة
+    </p>
+  </div>
+</section>
+
+<!-- ===== العد التنازلي ===== -->
+<section class="countdown-section">
+  <div class="container reveal">
+    <h2>العد التنازلي للفرح</h2>
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span class="num" id="days">00</span><span class="label">يوم</span></div>
+      <div class="time-box"><span class="num" id="hours">00</span><span class="label">ساعة</span></div>
+      <div class="time-box"><span class="num" id="minutes">00</span><span class="label">دقيقة</span></div>
+      <div class="time-box"><span class="num" id="seconds">00</span><span class="label">ثانية</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== التفاصيل ===== -->
+<section>
+  <div class="container reveal">
+    <h2>تفاصيل الحفل</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">📅</div>
+        <h3>التاريخ</h3>
+        <p id="dateText">الجمعة 15 يناير 2027</p>
+      </div>
+      <div class="card">
+        <div class="icon">🕗</div>
+        <h3>الموعد</h3>
+        <p id="timeText">8:00 مساءً</p>
+      </div>
+      <div class="card">
+        <div class="icon">📍</div>
+        <h3>المكان</h3>
+        <p id="placeText">قاعة الأفراح، الزقازيق</p>
+      </div>
+    </div>
+    <br>
+    <a class="btn btn-gold" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Zagazig" target="_blank" rel="noopener">🗺️ افتح الموقع على الخريطة</a>
+    <a class="btn btn-outline" id="calBtn" href="#" target="_blank" rel="noopener">➕ أضف إلى التقويم</a>
+  </div>
+</section>
+
+<!-- ===== تأكيد الحضور ===== -->
+<section class="rsvp-section">
+  <div class="container reveal">
+    <h2>تأكيد الحضور</h2>
+    <p class="invite-text" style="margin-bottom:24px">يسعدنا تأكيدكم للحضور حتى نحسن استقبالكم</p>
+    <form class="rsvp-form" id="rsvpForm">
+      <input type="text" id="guestName" placeholder="اسمك" required>
+      <select id="guestCount">
+        <option value="1">عدد الحضور: 1</option>
+        <option value="2">عدد الحضور: 2</option>
+        <option value="3">عدد الحضور: 3</option>
+        <option value="4">عدد الحضور: 4</option>
+        <option value="5">عدد الحضور: 5 أو أكثر</option>
+      </select>
+      <select id="guestStatus">
+        <option value="سأحضر بإذن الله">سأحضر بإذن الله 🤍</option>
+        <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
+      </select>
+      <button type="submit" class="btn btn-gold">إرسال عبر واتساب 💬</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== الخاتمة ===== -->
+<footer>
+  <div>بحضوركم تكتمل فرحتنا ✨</div>
+  <div class="names">أحمد العالمي</div>
+</footer>
+
+<script>
+  /* ==========================================================
+     ✏️ عدّل البيانات هنا فقط
+     ========================================================== */
+  const CONFIG = {
+    // موعد الفرح (السنة-الشهر-اليوم T الساعة:الدقيقة) بتوقيت القاهرة
+    weddingDate: "2027-01-15T20:00:00+02:00",
+    dateText: "الجمعة 15 يناير 2027",
+    timeText: "8:00 مساءً",
+    placeText: "قاعة الأفراح، الزقازيق",
+    mapLink: "https://www.google.com/maps/search/?api=1&query=Zagazig",
+    // رقم واتساب لاستقبال التأكيدات (بصيغة دولية بدون + أو أصفار)
+    whatsappNumber: "201000000000",
+    eventTitle: "فرحة أحمد العالمي"
+  };
+
+  /* ---------- تطبيق البيانات ---------- */
+  document.getElementById("dateText").textContent  = CONFIG.dateText;
+  document.getElementById("timeText").textContent  = CONFIG.timeText;
+  document.getElementById("placeText").textContent = CONFIG.placeText;
+  document.getElementById("mapBtn").href           = CONFIG.mapLink;
+
+  /* ---------- العد التنازلي ---------- */
+  const target = new Date(CONFIG.weddingDate).getTime();
+  const pad = n => String(n).padStart(2, "0");
+
+  function tick(){
+    const diff = target - Date.now();
+    if (diff <= 0){
+      document.getElementById("countdown").innerHTML =
+        '<div class="finished">🎉 حان موعد الفرح، مبروك! 🎉</div>';
+      clearInterval(timer);
+      return;
+    }
+    document.getElementById("days").textContent    = pad(Math.floor(diff / 86400000));
+    document.getElementById("hours").textContent   = pad(Math.floor(diff / 3600000) % 24);
+    document.getElementById("minutes").textContent = pad(Math.floor(diff / 60000) % 60);
+    document.getElementById("seconds").textContent = pad(Math.floor(diff / 1000) % 60);
+  }
+  tick();
+  const timer = setInterval(tick, 1000);
+
+  /* ---------- إضافة إلى تقويم جوجل ---------- */
+  (function(){
+    const start = new Date(CONFIG.weddingDate);
+    const end   = new Date(start.getTime() + 4 * 3600000);
+    const fmt = d => d.toISOString().replace(/[-:]/g,"").split(".")[0] + "Z";
+    const url = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+      + "&text=" + encodeURIComponent(CONFIG.eventTitle)
+      + "&dates=" + fmt(start) + "/" + fmt(end)
+      + "&location=" + encodeURIComponent(CONFIG.placeText);
+    document.getElementById("calBtn").href = url;
+  })();
+
+  /* ---------- تأكيد الحضور عبر واتساب ---------- */
+  document.getElementById("rsvpForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const name   = document.getElementById("guestName").value.trim();
+    const count  = document.getElementById("guestCount").value;
+    const status = document.getElementById("guestStatus").value;
+    const msg = `السلام عليكم 🤍\nأنا ${name}\n${status}\nعدد الحضور: ${count}\n(${CONFIG.eventTitle})`;
+    window.open("https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(msg), "_blank");
+  });
+
+  /* ---------- ظهور العناصر عند التمرير ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("show"); });
+  }, { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* ---------- قلوب متطايرة ---------- */
+  function spawnHeart(){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = ["♥","✦","❖"][Math.floor(Math.random()*3)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (12 + Math.random()*18) + "px";
+    h.style.animationDuration = (7 + Math.random()*6) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 14000);
+  }
+  setInterval(spawnHeart, 1800);
+</script>
+</body>
+</html>

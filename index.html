@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دعوة فرح أحمد العالمي</title>
+<title>دعوة فرح عمرو العالمي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
@@ -211,6 +211,20 @@
     font-size:1rem;
     text-align:right;
   }
+  .rsvp-form textarea{
+    width:100%;
+    padding:13px 16px;
+    border-radius:12px;
+    border:1px solid var(--gold);
+    background:rgba(255,255,255,.06);
+    color:var(--cream);
+    font-family:'Cairo',sans-serif;
+    font-size:1rem;
+    text-align:right;
+    resize:vertical;
+  }
+  .rsvp-form textarea::placeholder{color:rgba(244,236,216,.55)}
+  .rsvp-form textarea:focus{outline:2px solid var(--gold-light)}
   .rsvp-form select option{color:#222}
   .rsvp-form input::placeholder{color:rgba(244,236,216,.55)}
   .rsvp-form input:focus,.rsvp-form select:focus{outline:2px solid var(--gold-light)}
@@ -270,7 +284,7 @@
   <div class="bismillah">بسم الله الرحمن الرحيم</div>
   <div class="ornament">✦ ❖ ✦</div>
   <div class="small-title">يتشرف أهل العريس بدعوتكم لحضور</div>
-  <h1>فرحة<br>أحمد العالمي</h1>
+  <h1>فرحة<br>عمرو العالمي</h1>
   <p class="subtitle">ويسعدنا أن نشارككم أجمل أيام العمر،<br>فتفضلوا بالحضور لمشاركتنا فرحتنا</p>
   <div class="scroll-hint">↓ اسحب للأسفل ↓</div>
 </header>
@@ -285,7 +299,7 @@
     <br>
     <p class="invite-text">
       بكل الحب والسرور نتشرف بدعوتكم لحضور حفل زفاف<br>
-      <strong style="color:var(--gold-light)">أحمد العالمي</strong><br>
+      <strong style="color:var(--gold-light)">عمرو العالمي</strong><br>
       وذلك لمشاركتنا فرحتنا والدعاء لنا بالتوفيق والسعادة
     </p>
   </div>
@@ -334,22 +348,12 @@
 <!-- ===== تأكيد الحضور ===== -->
 <section class="rsvp-section">
   <div class="container reveal">
-    <h2>تأكيد الحضور</h2>
-    <p class="invite-text" style="margin-bottom:24px">يسعدنا تأكيدكم للحضور حتى نحسن استقبالكم</p>
+    <h2>رسالة تهنئة</h2>
+    <p class="invite-text" style="margin-bottom:24px">اكتب كلمة تهنئة للعريس، وهتوصله على واتساب 💌</p>
     <form class="rsvp-form" id="rsvpForm">
       <input type="text" id="guestName" placeholder="اسمك" required>
-      <select id="guestCount">
-        <option value="1">عدد الحضور: 1</option>
-        <option value="2">عدد الحضور: 2</option>
-        <option value="3">عدد الحضور: 3</option>
-        <option value="4">عدد الحضور: 4</option>
-        <option value="5">عدد الحضور: 5 أو أكثر</option>
-      </select>
-      <select id="guestStatus">
-        <option value="سأحضر بإذن الله">سأحضر بإذن الله 🤍</option>
-        <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
-      </select>
-      <button type="submit" class="btn btn-gold">إرسال عبر واتساب 💬</button>
+      <textarea id="guestMessage" rows="5" placeholder="اكتب رسالة التهنئة هنا..." required></textarea>
+      <button type="submit" class="btn btn-gold">إرسال التهنئة عبر واتساب 💬</button>
     </form>
   </div>
 </section>
@@ -357,7 +361,7 @@
 <!-- ===== الخاتمة ===== -->
 <footer>
   <div>بحضوركم تكتمل فرحتنا ✨</div>
-  <div class="names">أحمد العالمي</div>
+  <div class="names">عمرو العالمي</div>
   <div class="credit">من تصميم Tiger</div>
 </footer>
 
@@ -373,8 +377,8 @@
     placeText: "القاعة الملكية",
     mapLink: "https://maps.app.goo.gl/KXdVcbiDuPowkCtz7",
     // رقم واتساب لاستقبال التأكيدات (بصيغة دولية بدون + أو أصفار)
-    whatsappNumber: "201011538188",
-    eventTitle: "فرحة أحمد العالمي"
+    whatsappNumber: "20101616251",
+    eventTitle: "فرحة عمرو العالمي"
   };
 
   /* ---------- تطبيق البيانات ---------- */
@@ -418,10 +422,9 @@
   /* ---------- تأكيد الحضور عبر واتساب ---------- */
   document.getElementById("rsvpForm").addEventListener("submit", function(e){
     e.preventDefault();
-    const name   = document.getElementById("guestName").value.trim();
-    const count  = document.getElementById("guestCount").value;
-    const status = document.getElementById("guestStatus").value;
-    const msg = `السلام عليكم 🤍\nأنا ${name}\n${status}\nعدد الحضور: ${count}\n(${CONFIG.eventTitle})`;
+    const name = document.getElementById("guestName").value.trim();
+    const text = document.getElementById("guestMessage").value.trim();
+    const msg = `${text}\n\n— ${name} 🤍\n(${CONFIG.eventTitle})`;
     window.open("https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(msg), "_blank");
   });
 

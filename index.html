@@ -255,6 +255,17 @@
     letter-spacing:.5px;
   }
 
+  footer .promo{
+    display:inline-block;
+    margin-top:10px;
+    color:var(--gold-light);
+    text-decoration:none;
+    direction:ltr;
+    unicode-bidi:plaintext;
+    font-weight:600;
+  }
+  footer .promo:hover{text-decoration:underline}
+
   /* ---------- Animations ---------- */
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
@@ -362,7 +373,9 @@
 <footer>
   <div>بحضوركم تكتمل فرحتنا ✨</div>
   <div class="names">عمرو العالمي</div>
-  <div class="credit">من تصميم Tiger</div>
+  <div class="credit">تصميم وتنفيذ Tiger<br>تحت إشراف Ahmed Esmail<br>
+    <a class="promo" href="tel:01011538188">📞 للتواصل والدعاية: 01011538188</a>
+  </div>
 </footer>
 
 <script>
